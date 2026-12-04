@@ -7,7 +7,7 @@ import { JEV_MODEL, nextAiIdentity, buildJevRequest, strategyFromJev, buildJevQu
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const ROOM_TTL = 12 * 3600 * 1000;
-const CANONICAL_HOST = 'insurersleague.demireleren.com';
+const CANONICAL_HOST = 'insurersleague.insuranceanalytics.com.tr';
 
 export default {
   async fetch(request, env) {
@@ -201,7 +201,7 @@ export class Room extends DurableObject {
         headers: {
           authorization: `Bearer ${this.env.OPENROUTER_API_KEY}`,
           'content-type': 'application/json',
-          'http-referer': this.env.APP_URL || 'https://insurersleague.demireleren.com',
+          'http-referer': this.env.APP_URL || 'https://insurersleague.insuranceanalytics.com.tr',
           'x-openrouter-title': 'Risk Arenasi'
         },
         body: JSON.stringify(body),
